@@ -1,0 +1,3 @@
+[submodule "vtmop"]
+	path = vtmop
+	url = https://github.com/vtopt/vtmop.git
