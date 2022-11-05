@@ -10,8 +10,9 @@ OBJS = vtmop.o linear_shepard.o svtdirect.o bvtdirect.o \
 
 # Execute both serial and parallel
 all : delaunay_graph_test_s delaunay_graph_test_p
+	cd experiments && python3 generate_data.py
 	./delaunay_graph_test_s
-	export OMP_NESTED=TRUE && export OMP_NUM_THREADS=2,2 && ./delaunay_graph_test_p
+	#export OMP_NESTED=TRUE && export OMP_NUM_THREADS=2,2 && ./delaunay_graph_test_p
 
 delaunay_graph_test_s : experiments/test_del_s.f90 $(OBJS)
 	$(F90) experiments/test_del_s.f90 $(OBJS) $(LIBS) -o delaunay_graph_test_s

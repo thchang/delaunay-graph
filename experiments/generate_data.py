@@ -1,4 +1,9 @@
 import numpy as np
+
+# fix random seed
+np.random.seed(0)
+
+# generate data sets
 for i in range(1, 6):
     A = np.random.rand(10000,2)
     np.savetxt(f"2D_data_{i}.csv", A, delimiter=" ", fmt="%.8f", newline="\r\n")

@@ -1,0 +1,6 @@
+*.o
+*.mod
+*__pycache__
+delaunay_graph_test_s
+delaunay_graph_test_p
+experiments/*.csv
