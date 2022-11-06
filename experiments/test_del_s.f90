@@ -21,11 +21,12 @@ REAL(KIND=R8) :: TICK, TOCK ! Timing variables
 ! 5 repetitions
 DO REPNUM = 1, 5
 !REPNUM = 1
+    OPEN(98, FILE=TRIM(OUTFILE), STATUS="old", POSITION="append")
     ! Loop over all valid dimensions
     DO D = 2, 10, 2
     !D = 2
         ! loop over all valid problem sizes
-        DO N = 2000, 10000, 2000
+        DO N = 200, 1000, 200
         !N = 2000
             ! Allocate memory for this problem size
             ALLOCATE(PTS(D, N), GRAPH(N, N), STAT=IERR)
@@ -46,17 +47,17 @@ DO REPNUM = 1, 5
             CALL CPU_TIME(TOCK)
             TOCK = TOCK - TICK
             ! Write output to OUTFILE file
-            OPEN(98, FILE=TRIM(OUTFILE), STATUS="old", POSITION="append")
             WRITE(98, "(F10.3)", ADVANCE="no") TOCK
-            IF (D .LT. 10 .OR. N .LT. 10000) THEN
+            IF (D .LT. 10 .OR. N .LT. 1000) THEN
                 WRITE(98, "(A)", ADVANCE="no") ","
             ELSE
                 WRITE(98, "(A)", ADVANCE="no") "\n"
             END IF
-            CLOSE(98)
             ! Free memory
             DEALLOCATE(PTS, GRAPH)
+            PRINT *, "Finished rep ", REPNUM, " -- N: ", N, " D: ", D
         END DO
     END DO
+    CLOSE(98)
 END DO
 END PROGRAM TEST_DELAUNAYGRAPH_S
