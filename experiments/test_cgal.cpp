@@ -1,6 +1,9 @@
+#define CGAL_EIGEN3_ENABLED
+
 #include <CGAL/config.h>
 #include <CGAL/Epick_d.h>
 #include <CGAL/Delaunay_triangulation.h>
+
 int main()
 {
   double pointsIn[][7] = {

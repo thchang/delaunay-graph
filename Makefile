@@ -15,7 +15,7 @@ all : delaunay_graph_test_s delaunay_graph_test_p cgal_build
 	#export OMP_NESTED=TRUE && export OMP_NUM_THREADS=2,2 && ./delaunay_graph_test_p
 
 experiments/test_cgal : experiments/test_cgal.cpp
-	cd experiments && ../cgal/Scripts/scripts/cgal_create_CMakeLists -s test_cgal && cmake -DCGAL_DIR=../cgal -DCMAKE_BUILD_TYPE=Release -DCMAKE_VERBOSE_MAKEFILE=ON . && make
+	cd experiments && ../cgal/Scripts/scripts/cgal_create_CMakeLists -s test_cgal && cmake -DCGAL_DIR=../cgal -DCMAKE_BUILD_TYPE=Debug . && make
 
 delaunay_graph_test_s : experiments/test_del_s.f90 $(OBJS)
 	$(F90) experiments/test_del_s.f90 $(OBJS) $(LIBS) -o delaunay_graph_test_s
@@ -56,4 +56,4 @@ blas.o : vtmop/src/blas.f
 
 clean :
 	rm -f *.o *.mod delaunay_graph_test_s delaunay_graph_test_p
-	rm -rf cgal_build
+	rm -rf experiments/CMakeCache.txt experiments/CMakeLists.txt experiments/Makefile experiments/CMakeFiles experiments/CMakeLists.txt.bak experiments/cmake_install.cmake
