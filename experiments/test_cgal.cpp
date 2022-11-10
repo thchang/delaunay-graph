@@ -12,7 +12,7 @@ int main()
 {
   // problem dims
   const int d = 4;
-  const int n = 2000;
+  int n = 2000;
 
   // File pointer
   std::fstream fin;
