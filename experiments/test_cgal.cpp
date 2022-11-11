@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 #include <fstream>
+#include <chrono>
 
 int main()
 {
@@ -85,10 +86,14 @@ int main()
   std::vector<T::Point>::iterator start_it = points.begin();
   std::vector<T::Point>::iterator end_it = points.end();
 
-  // Insert all points into the Delaunay graph
+  // Time innserting all points into the Delaunay graph
+  auto start = std::chrono::high_resolution_clock::now();
   num_pts = dt.insert(start_it, end_it);
+  auto stop = std::chrono::high_resolution_clock::now();
+  auto duration = std::chrono::duration_cast<std::chrono::seconds>(
+                                                                stop - start);
  
   // Print confirmation
-  printf("Inserted %d points.\n", num_pts);
+  printf("Inserted %d points in %ld seconds.\n", num_pts, duration.count());
   return 0;
 }
