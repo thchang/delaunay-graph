@@ -12,7 +12,7 @@
 int main()
 {
   // problem dims
-  const int d = 4;
+  const int d = 10;
   const int N = 10000;
 
   // Declare the filename and pointer
@@ -40,11 +40,11 @@ int main()
   typedef CGAL::Delaunay_triangulation<CGAL::Epick_d<
                                        CGAL::Dimension_tag<10> > > T10;
   // Declare iterators to mark positions in the dataset to add from
-  std::vector<T4::Point>::iterator start_it;
-  std::vector<T4::Point>::iterator end_it;
+  std::vector<T10::Point>::iterator start_it;
+  std::vector<T10::Point>::iterator end_it;
 
   // Create a d-dimensional dataset object with room for N points
-  std::vector<T4::Point> points;
+  std::vector<T10::Point> points;
   points.reserve(N);
 
   // Create temp variables for storing data
@@ -55,7 +55,7 @@ int main()
   // Repeate for 5 iterations
   for (int num_iter = 1; num_iter <= 5; num_iter++) {
     // Open the appropriate file
-    filename = std::to_string(d) + "D_data_";
+    filename = "../../data-files/" + std::to_string(d) + "D_data_";
     filename = filename + std::to_string(num_iter) + ".csv";
     fin.open(filename, std::ios::in);
 
@@ -80,14 +80,14 @@ int main()
         tempPt[j] = std::stod(row[j]);
       }
       // add point array to vector
-      T4::Point p(&tempPt[0], &tempPt[d]);
+      T10::Point p(&tempPt[0], &tempPt[d]);
       points.push_back(p);
     }
 
     // Time inserting 2000, 4000, ..., N points into the Delaunay graph
     for (int n = 2000; n <= N; n += 2000) {
       // Create a new empty triangulation
-      T4 dt(d);
+      T10 dt(d);
       start_it = points.begin();
       // Set end marker by advancing n locations forward
       end_it = points.begin();
