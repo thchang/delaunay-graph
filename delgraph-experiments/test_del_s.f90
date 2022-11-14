@@ -34,7 +34,7 @@ DO REPNUM = 1, 5
             ! Generate filename to open
             WRITE(DIMNUM, "(I1)") D
             WRITE(FILENUM, "(I1)") REPNUM
-            FILENAME = "experiments/" // TRIM(DIMNUM) // "D_data_" // TRIM(FILENUM) // ".csv"
+            FILENAME = "../data-files/" // TRIM(DIMNUM) // "D_data_" // TRIM(FILENUM) // ".csv"
             ! Open and read data from csv file
             OPEN(99, FILE=TRIM(FILENAME), STATUS="old")
             DO I = 1, N
