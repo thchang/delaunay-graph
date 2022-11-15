@@ -1,0 +1,71 @@
+PROGRAM TEST_DELAUNAYGRAPH_P
+USE DELAUNAYGRAPH_MOD
+
+IMPLICIT NONE
+
+INTEGER :: D ! Problem dim
+INTEGER :: N ! Problem size
+
+REAL(KIND=R8), ALLOCATABLE :: PTS(:,:) ! Dataset
+LOGICAL, ALLOCATABLE :: GRAPH(:,:) ! Resulting graph
+
+CHARACTER(LEN=2) :: DIMNUM, FILENUM ! For constructing input filename
+CHARACTER(LEN=30) :: OUTFILE ! Name of output file
+CHARACTER(LEN=50) :: FILENAME ! Name of input file
+INTEGER :: IERR ! Error flag
+INTEGER :: I, J ! Iteration counters
+INTEGER :: REPNUM ! Repetition counter
+REAL(KIND=R8) :: TICK, TOCK ! Timing variables
+
+! Loop over all valid dimensions
+DO D = 4, 20, 4
+!D = 2
+    ! Generate filename for output file
+    IF (D < 10) THEN
+        WRITE(DIMNUM, "(I1)") D
+    ELSE
+        WRITE(DIMNUM, "(I2)") D
+    END IF
+    OUTFILE = "delgraph_dgp_results_" // TRIM(DIMNUM) // "D" // ".csv"
+    OPEN(98, FILE=TRIM(OUTFILE), STATUS="new")
+    WRITE(98,"(A)") "200,400,600,800,1000,1200,1400,1600,1800,2000"
+    CLOSE(98)
+    ! 5 repetitions
+    DO REPNUM = 1, 5
+    !REPNUM = 1
+        OPEN(98, FILE=TRIM(OUTFILE), STATUS="old", POSITION="append")
+        ! loop over all valid problem sizes
+        DO N = 200, 2000, 200
+        !N = 2000
+            ! Allocate memory for this problem size
+            ALLOCATE(PTS(D, N), GRAPH(N, N), STAT=IERR)
+            IF (IERR .NE. 0) PRINT *, "Error"
+            ! Generate filename to open
+            WRITE(FILENUM, "(I1)") REPNUM
+            FILENAME = "../data-files/" // TRIM(DIMNUM) // "D_data_" // TRIM(FILENUM) // ".csv"
+            ! Open and read data from csv file
+            OPEN(99, FILE=TRIM(FILENAME), STATUS="old")
+            DO I = 1, N
+                READ(99, *) PTS(:,I)
+            END DO
+            CLOSE(99)
+            ! Calculate the Delaunay graph and time it
+            CALL CPU_TIME(TICK)
+            CALL DELAUNAYGRAPH(D, N, PTS, GRAPH, IERR, PMODE=.TRUE.)
+            CALL CPU_TIME(TOCK)
+            TOCK = TOCK - TICK
+            ! Write output to OUTFILE file
+            WRITE(98, "(F10.3)", ADVANCE="no") TOCK
+            IF (N < 2000) THEN
+                WRITE(98, "(A)", ADVANCE="no") ","
+            ELSE
+                WRITE(98, "(A)", ADVANCE="no") "\n"
+            END IF
+            ! Free memory
+            DEALLOCATE(PTS, GRAPH)
+            PRINT *, "Finished rep ", REPNUM, " -- N: ", N, " D: ", D
+        END DO
+        CLOSE(98)
+    END DO
+END DO
+END PROGRAM TEST_DELAUNAYGRAPH_P

@@ -3,8 +3,6 @@ USE VTMOP_LIB
 
 IMPLICIT NONE
 
-CHARACTER(LEN=22), PARAMETER :: OUTFILE = "vtmop_dgp_results.csv"
-
 INTEGER :: D ! Problem dim
 INTEGER :: N ! Problem size
 
@@ -12,26 +10,37 @@ REAL(KIND=R8), ALLOCATABLE :: PTS(:,:) ! Dataset
 LOGICAL, ALLOCATABLE :: GRAPH(:,:) ! Resulting graph
 
 CHARACTER(LEN=2) :: DIMNUM, FILENUM ! For constructing input filename
+CHARACTER(LEN=30) :: OUTFILE ! Name of output file
 CHARACTER(LEN=50) :: FILENAME ! Name of input file
 INTEGER :: IERR ! Error flag
 INTEGER :: I, J ! Iteration counters
 INTEGER :: REPNUM ! Repetition counter
 REAL(KIND=R8) :: TICK, TOCK ! Timing variables
 
-! 5 repetitions
-DO REPNUM = 1, 5
-!REPNUM = 1
-    ! Loop over all valid dimensions
-    DO D = 2, 10, 2
-    !D = 2
+! Loop over all valid dimensions
+DO D = 4, 20, 4
+!D = 2
+    ! Generate filename for output file
+    IF (D < 10) THEN
+        WRITE(DIMNUM, "(I1)") D
+    ELSE
+        WRITE(DIMNUM, "(I2)") D
+    END IF
+    OUTFILE = "vtmop_dgp_results_" // TRIM(DIMNUM) // "D" // ".csv"
+    OPEN(98, FILE=TRIM(OUTFILE), STATUS="new")
+    WRITE(98,"(A)") "200,400,600,800,1000,1200,1400,1600,1800,2000"
+    CLOSE(98)
+    ! 5 repetitions
+    DO REPNUM = 1, 5
+    !REPNUM = 1
+        OPEN(98, FILE=TRIM(OUTFILE), STATUS="old", POSITION="append")
         ! loop over all valid problem sizes
-        DO N = 2000, 10000, 2000
+        DO N = 200, 2000, 200
         !N = 2000
             ! Allocate memory for this problem size
             ALLOCATE(PTS(D, N), GRAPH(N, N), STAT=IERR)
             IF (IERR .NE. 0) PRINT *, "Error"
             ! Generate filename to open
-            WRITE(DIMNUM, "(I1)") D
             WRITE(FILENUM, "(I1)") REPNUM
             FILENAME = "../data-files/" // TRIM(DIMNUM) // "D_data_" // TRIM(FILENUM) // ".csv"
             ! Open and read data from csv file
@@ -46,17 +55,17 @@ DO REPNUM = 1, 5
             CALL CPU_TIME(TOCK)
             TOCK = TOCK - TICK
             ! Write output to OUTFILE file
-            OPEN(98, FILE=TRIM(OUTFILE), STATUS="old", POSITION="append")
             WRITE(98, "(F10.3)", ADVANCE="no") TOCK
-            IF (D .LT. 10 .OR. N .LT. 10000) THEN
+            IF (N < 2000) THEN
                 WRITE(98, "(A)", ADVANCE="no") ","
             ELSE
                 WRITE(98, "(A)", ADVANCE="no") "\n"
             END IF
-            CLOSE(98)
             ! Free memory
             DEALLOCATE(PTS, GRAPH)
+            PRINT *, "Finished rep ", REPNUM, " -- N: ", N, " D: ", D
         END DO
+        CLOSE(98)
     END DO
 END DO
 END PROGRAM TEST_DELAUNAYGRAPH_P

@@ -13,7 +13,7 @@ int main()
 {
   // problem dims
   const int d = 4;
-  const int N = 10000;
+  const int N = 2000;
 
   // Declare the filename and pointer
   std::string filename = ""; // filename is the filename
@@ -24,21 +24,21 @@ int main()
   std::chrono::time_point<std::chrono::high_resolution_clock> start, stop;
   std::chrono::duration<double> dur;
 
-  // Declare a 2D Delaunay triangulation object named "T2"
-  typedef CGAL::Delaunay_triangulation<CGAL::Epick_d<
-                                       CGAL::Dimension_tag<2> > > T2;
-  // Declare a 4D Delaunay triangulation object named "T4"
+  // Declare a 2D Delaunay triangulation object named "T4"
   typedef CGAL::Delaunay_triangulation<CGAL::Epick_d<
                                        CGAL::Dimension_tag<4> > > T4;
-  // Declare a 6D Delaunay triangulation object named "T6"
-  typedef CGAL::Delaunay_triangulation<CGAL::Epick_d<
-                                       CGAL::Dimension_tag<6> > > T6;
-  // Declare a 8D Delaunay triangulation object named "T8"
+  // Declare a 4D Delaunay triangulation object named "T8"
   typedef CGAL::Delaunay_triangulation<CGAL::Epick_d<
                                        CGAL::Dimension_tag<8> > > T8;
-  // Declare a 10D Delaunay triangulation object named "T10"
+  // Declare a 6D Delaunay triangulation object named "T12"
   typedef CGAL::Delaunay_triangulation<CGAL::Epick_d<
-                                       CGAL::Dimension_tag<10> > > T10;
+                                       CGAL::Dimension_tag<12> > > T12;
+  // Declare a 8D Delaunay triangulation object named "T16"
+  typedef CGAL::Delaunay_triangulation<CGAL::Epick_d<
+                                       CGAL::Dimension_tag<16> > > T16;
+  // Declare a 10D Delaunay triangulation object named "T20"
+  typedef CGAL::Delaunay_triangulation<CGAL::Epick_d<
+                                       CGAL::Dimension_tag<20> > > T20;
   // Declare iterators to mark positions in the dataset to add from
   std::vector<T4::Point>::iterator start_it;
   std::vector<T4::Point>::iterator end_it;
@@ -84,8 +84,8 @@ int main()
       points.push_back(p);
     }
 
-    // Time inserting 2000, 4000, ..., N points into the Delaunay graph
-    for (int n = 2000; n <= N; n += 2000) {
+    // Time inserting 200, 400, ..., N points into the Delaunay graph
+    for (int n = 200; n <= N; n += 200) {
       // Create a new empty triangulation
       T4 dt(d);
       start_it = points.begin();
@@ -103,11 +103,13 @@ int main()
         printf("WARNING: %d pts given but only %d were inserted", n, num_pts);
  
       // Print output
-      printf("%lf", dur.count());
+      FILE *outFile = fopen("results.txt", "a");
+      fprintf(outFile, "%lf", dur.count());
       if (n < N)
-        printf(",");
+        fprintf(outFile, ",");
       else
-        printf("\n");
+        fprintf(outFile, "\n");
+      fclose(outFile);
     }
     points.clear();
     fin.close();
