@@ -6,7 +6,10 @@ LEGACY = -std=legacy
 DELGRAPHPATH = ../src
 DELSPPATH = $(DELGRAPHPATH)/DelaunaySparse/src
 
-all: samples samplep
+all: samples samplep batchs
+
+batchs: test_batchsize.f90 delgraph.o delsparse.o slatec.o
+	$(FORT) $(OPTS) test_batchsize.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o batchs
 
 samples: test_del_s.f90 delgraph.o delsparse.o slatec.o
 	$(FORT) $(OPTS) test_del_s.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o samples
@@ -24,4 +27,4 @@ slatec.o : $(DELSPPATH)/slatec.f
 	$(FORT) $(CFLAGS) $(OPTS) $(LEGACY) $(DELSPPATH)/slatec.f -o slatec.o
 
 clean:
-	rm -f *.o *.mod samples samplep
+	rm -f *.o *.mod samples samplep batchs
