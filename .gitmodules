@@ -4,3 +4,6 @@
 [submodule "src/DelaunaySparse"]
 	path = src/DelaunaySparse
 	url = https://github.com/vtopt/DelaunaySparse
+[submodule "vtmop"]
+	path = vtmop
+	url = https://github.com/vtopt/vtmop.git
