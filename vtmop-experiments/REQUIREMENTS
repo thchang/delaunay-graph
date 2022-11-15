@@ -1,0 +1,4 @@
+gfortran (or other Fortran 2008+ compiler)
+blas
+lapack
+GNU Make
