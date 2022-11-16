@@ -152,7 +152,7 @@ SUBROUTINE DELAUNAYGRAPH(D, N, PTS, GRAPH, IERR, EPS, IBUDGET, IBATCH, PMODE)
 !    redundant computations may be saved since future edges may be found
 !    "along the way", however, the overall problem complexity is increased
 !    since the cost of checking ahead is proportional to the batch size.
-!    Defaults to FLOOR(N/2).
+!    Defaults to N/2.
 !
 ! PMODE is a logical value specifying whether to compute the Delaunay graph
 !    serially (using DELAUNAYSPARSES) or in parallel (using DELAUNAYSPARSEP).
@@ -213,7 +213,7 @@ IF (PRESENT(IBUDGET)) THEN
    IBUDGETL = IBUDGET
 END IF
 ! Check for the optional input IBATCH, and ensure that it is valid.
-IBATCHL = N / 2
+IBATCHL = N
 IF (PRESENT(IBATCH)) THEN
    IF (IBATCH < 1 .OR. IBATCH > N*(N-1)/2) THEN; IERR = 27; RETURN; END IF
    IBATCHL = IBATCH

@@ -1,8 +1,8 @@
-FORT = gfortran
+FORT = ifort
 CFLAGS = -c
-LIBS = -lblas -llapack
-OPTS = -fopenmp 
-LEGACY = -std=legacy
+LIBS = -mkl
+OPTS = -qopenmp -O3
+LEGACY = -nostand
 DELGRAPHPATH = ../src
 DELSPPATH = $(DELGRAPHPATH)/DelaunaySparse/src
 

@@ -1,5 +1,6 @@
 PROGRAM TEST_DELAUNAYGRAPH_P
 USE DELAUNAYGRAPH_MOD
+USE OMP_LIB
 
 IMPLICIT NONE
 
@@ -50,9 +51,9 @@ DO D = 4, 20, 4
             END DO
             CLOSE(99)
             ! Calculate the Delaunay graph and time it
-            CALL CPU_TIME(TICK)
+            TICK = OMP_GET_WTIME()
             CALL DELAUNAYGRAPH(D, N, PTS, GRAPH, IERR, PMODE=.TRUE.)
-            CALL CPU_TIME(TOCK)
+            TOCK = OMP_GET_WTIME()
             TOCK = TOCK - TICK
             ! Write output to OUTFILE file
             WRITE(98, "(F10.3)", ADVANCE="no") TOCK

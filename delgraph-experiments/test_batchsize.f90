@@ -1,5 +1,6 @@
 PROGRAM TEST_BATCHSIZE_S
 USE DELAUNAYGRAPH_MOD
+USE OMP_LIB
 
 IMPLICIT NONE
 
@@ -71,14 +72,14 @@ DO I = 1, 4
             END DO
             CLOSE(99)
             ! Calculate the Delaunay graph and time it
-            CALL CPU_TIME(TICK)
+            TICK = OMP_GET_WTIME()
             CALL DELAUNAYGRAPH(D(I), N(I), PTS, GRAPH, IERR, IBATCH=IBATCH, &
                                PMODE=.FALSE.)
-            CALL CPU_TIME(TOCK)
+            TOCK = OMP_GET_WTIME()
             TOCK = TOCK - TICK
             ! Write output to OUTFILE file
-            WRITE(98, "(F10.3)", ADVANCE="no") TOCK
-            IF (N(I) < 1000 .OR. D(I) < 16) THEN
+            WRITE(98, "(F12.3)", ADVANCE="no") TOCK
+            IF (IBATCH < 4 * N(I)) THEN
                 WRITE(98, "(A)", ADVANCE="no") ","
             ELSE
                 WRITE(98, "(A)", ADVANCE="no") "\n"
@@ -86,7 +87,7 @@ DO I = 1, 4
             ! Free memory
             DEALLOCATE(PTS, GRAPH)
             PRINT *, "Finished rep ", REPNUM, " -- N: ", N(I), " D: ", D(I), &
-                     "IBATCH: ", IBATCH
+                     "IBATCH: ", IBATCH, "Time: ", TOCK
         END DO
         CLOSE(98)
     END DO
