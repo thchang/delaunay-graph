@@ -41,7 +41,7 @@ REPNUM = 1
             WRITE(*, "(A,I1,A,I4,A,I1,A)", ADVANCE="no") "Finished rep #", REPNUM, " with N=", N, ", D=", D, " in "
             WRITE(*, "(F10.3)") TOCK
             ! Print the graph to OUTPUT file
-            OPEN(98, FILE="result.txt", STATUS="new")
+            OPEN(98, FILE="result_serial.txt", STATUS="new")
             DO I = 1, N
                DO J = 1, N
                   IF (GRAPH(I, J)) THEN

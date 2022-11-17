@@ -1,23 +1,20 @@
-FORT = gfortran
+FORT = ifort
 CFLAGS = -c
-LIBS = -lblas -llapack
-OPTS = -fopenmp 
-LEGACY = -std=legacy
+LIBS = -mkl
+OPTS = -qopenmp -O3
+LEGACY = -nostand
 DELSPPATH = ./DelaunaySparse/src
 
-all: samples samplep
-	./samples
-	mv result.txt result1.txt
-	export OMP_NUM_THREADS=4
-	./samplep
-	mv result.txt result2.txt
-	diff result1.txt result2.txt
+all: test_del_s test_del_p
+	./test_del_s
+	export OMP_NUM_THREADS=4 && ./test_del_p
+	diff result_serial.txt result_parallel.txt
 
-samples: test_del_s.f90 delgraph.o delsparse.o slatec.o
-	$(FORT) $(OPTS) test_del_s.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o samples
+test_del_s: test_del_s.f90 delgraph.o delsparse.o slatec.o
+	$(FORT) $(OPTS) test_del_s.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o test_del_s
 
-samplep: test_del_p.f90 delgraph.o delsparse.o slatec.o
-	$(FORT) $(OPTS) test_del_p.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o samplep
+test_del_p: test_del_p.f90 delgraph.o delsparse.o slatec.o
+	$(FORT) $(OPTS) test_del_p.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o test_del_p
 
 delgraph.o: delgraph.f90 delsparse.o
 	$(FORT) $(CFLAGS) $(OPTS) delgraph.f90 -o delgraph.o
@@ -29,4 +26,4 @@ slatec.o : $(DELSPPATH)/slatec.f
 	$(FORT) $(CFLAGS) $(OPTS) $(LEGACY) $(DELSPPATH)/slatec.f -o slatec.o
 
 clean:
-	rm -f *.o *.mod samples samplep result1.txt result2.txt
+	rm -f *.o *.mod test_del_s test_del_p result_serial.txt result_parallel.txt
