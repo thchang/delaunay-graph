@@ -1,4 +1,4 @@
-g++ (or other C++ 14+ compiler)
+GNU C++ compiler (gcc/gpp) or other C++ 14+ compiler
 CMake
 GNU Make
 Boost

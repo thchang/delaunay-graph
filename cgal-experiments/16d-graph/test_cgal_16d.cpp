@@ -13,7 +13,7 @@ int main()
 {
   // problem dims
   const int d = 16;
-  const int N = 2000;
+  const int N = 1800;
 
   // Declare the filename and pointer
   std::string filename = ""; // filename is the filename
@@ -52,6 +52,11 @@ int main()
   std::string line, word;
   double *tempPt = new double[d];
 
+  // Print file headers
+  FILE *outFile = fopen("results.txt", "w");
+  fprintf(outFile, "200,  600,  1000,  1400,  1800\n");
+  fclose(outFile);
+
   // Repeate for 5 iterations
   for (int num_iter = 1; num_iter <= 5; num_iter++) {
     // Open the appropriate file
@@ -84,8 +89,8 @@ int main()
       points.push_back(p);
     }
 
-    // Time inserting 2000, 4000, ..., N points into the Delaunay graph
-    for (int n = 200; n <= N; n += 200) {
+    // Time inserting 200, 600, ..., N points into the Delaunay graph
+    for (int n = 200; n <= N; n += 400) {
       // Create a new empty triangulation
       T16 dt(d);
       start_it = points.begin();
@@ -103,11 +108,13 @@ int main()
         printf("WARNING: %d pts given but only %d were inserted", n, num_pts);
  
       // Print output
-      printf("%lf", dur.count());
+      FILE *outFile = fopen("results.txt", "a");
+      fprintf(outFile, "%lf", dur.count());
       if (n < N)
-        printf(",");
+        fprintf(outFile, ",");
       else
-        printf("\n");
+        fprintf(outFile, "\n");
+      fclose(outFile);
     }
     points.clear();
     fin.close();

@@ -1,6 +1,6 @@
 PROGRAM TEST_DELAUNAYGRAPH_S
 USE DELAUNAYGRAPH_MOD
-USE OMP_LIBE
+USE OMP_LIB
 
 IMPLICIT NONE
 
@@ -29,14 +29,14 @@ DO D = 4, 20, 4
     END IF
     OUTFILE = "delgraph_dgs_results_" // TRIM(DIMNUM) // "D" // ".csv"
     OPEN(98, FILE=TRIM(OUTFILE), STATUS="new")
-    WRITE(98,"(A)") "200,400,600,800,1000,1200,1400,1600,1800,2000"
+    WRITE(98,"(A)") "200,600,1000,1400,1800"
     CLOSE(98)
     ! 5 repetitions
     DO REPNUM = 1, 5
     !REPNUM = 1
         OPEN(98, FILE=TRIM(OUTFILE), STATUS="old", POSITION="append")
         ! loop over all valid problem sizes
-        DO N = 200, 2000, 200
+        DO N = 200, 1800, 400
         !N = 2000
             ! Allocate memory for this problem size
             ALLOCATE(PTS(D, N), GRAPH(N, N), STAT=IERR)
@@ -57,14 +57,15 @@ DO D = 4, 20, 4
             TOCK = TOCK - TICK
             ! Write output to OUTFILE file
             WRITE(98, "(F10.3)", ADVANCE="no") TOCK
-            IF (N < 2000) THEN
+            IF (N < 1800) THEN
                 WRITE(98, "(A)", ADVANCE="no") ","
             ELSE
                 WRITE(98, "(A)", ADVANCE="no") "\n"
             END IF
             ! Free memory
             DEALLOCATE(PTS, GRAPH)
-            PRINT *, "Finished rep ", REPNUM, " -- N: ", N, " D: ", D
+            PRINT *, "Finished rep ", REPNUM, " -- N: ", N, " D: ", D, &
+                     " Time: ", TOCK
         END DO
         CLOSE(98)
     END DO

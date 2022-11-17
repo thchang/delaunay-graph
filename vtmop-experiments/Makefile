@@ -1,51 +1,44 @@
-# Set the compiler and flags here
-F90 = gfortran -std=f2008 -fopenmp
-F77 = gfortran -std=legacy -fopenmp
-# Set the build flags here
-COMP = -c
-#LIBS = -llapack -lblas
-# List of object files
+FORT = ifort
+CFLAGS = -c
+LIBS = -mkl
+OPTS = -qopenmp -O3
+LEGACY = -nostand
+VTMOPPATH = ../vtmop/src
 OBJS = vtmop.o linear_shepard.o svtdirect.o bvtdirect.o \
-	shared_modules.o delsparse.o qnstop.o slatec.o lapack.o blas.o
+	shared_modules.o delsparse.o qnstop.o slatec.o
 
-all : delaunay_graph_test_s delaunay_graph_test_p
+all: delaunay_graph_test_s delaunay_graph_test_p
 
 delaunay_graph_test_s : test_del_s.f90 $(OBJS)
-	$(F90) test_del_s.f90 $(OBJS) $(LIBS) -o delaunay_graph_test_s
+	$(FORT) test_del_s.f90 $(OPTS) $(OBJS) $(LIBS) -o delaunay_graph_test_s
 
 delaunay_graph_test_p : test_del_p.f90 $(OBJS)
-	$(F90) test_del_p.f90 $(OBJS) $(LIBS) -o delaunay_graph_test_p
+	$(FORT) test_del_p.f90 $(OPTS) $(OBJS) $(LIBS) -o delaunay_graph_test_p
 
-vtmop.o : ../vtmop/src/vtmop.f90 delsparse.o linear_shepard.o svtdirect.o \
+vtmop.o : $(VTMOPPATH)/vtmop.f90 delsparse.o linear_shepard.o svtdirect.o \
 	bvtdirect.o qnstop.o
-	$(F90) $(COMP) ../vtmop/src/vtmop.f90 -o vtmop.o
+	$(FORT) $(CFLAGS) $(OPTS) $(VTMOPPATH)/vtmop.f90 -o vtmop.o
 
-delsparse.o : ../vtmop/src/delsparse.f90 shared_modules.o
-	$(F90) $(COMP) ../vtmop/src/delsparse.f90 -o delsparse.o
+delsparse.o : $(VTMOPPATH)/delsparse.f90 shared_modules.o
+	$(FORT) $(CFLAGS) $(OPTS) $(VTMOPPATH)/delsparse.f90 -o delsparse.o
 
-linear_shepard.o : ../vtmop/src/linear_shepard.f90 shared_modules.o
-	$(F90) $(COMP) ../vtmop/src/linear_shepard.f90 -o linear_shepard.o
+linear_shepard.o : $(VTMOPPATH)/linear_shepard.f90 shared_modules.o
+	$(FORT) $(CFLAGS) $(OPTS) $(VTMOPPATH)/linear_shepard.f90 -o linear_shepard.o
 
-qnstop.o : ../vtmop/src/qnstop.f90 shared_modules.o
-	$(F90) $(COMP) ../vtmop/src/qnstop.f90 -o qnstop.o
+qnstop.o : $(VTMOPPATH)/qnstop.f90 shared_modules.o
+	$(FORT) $(CFLAGS) $(OPTS) $(VTMOPPATH)/qnstop.f90 -o qnstop.o
 
-svtdirect.o : ../vtmop/src/sVTdirect.f90 shared_modules.o
-	$(F90) $(COMP) ../vtmop/src/sVTdirect.f90 -o svtdirect.o
+svtdirect.o : $(VTMOPPATH)/sVTdirect.f90 shared_modules.o
+	$(FORT) $(CFLAGS) $(OPTS) $(VTMOPPATH)/sVTdirect.f90 -o svtdirect.o
 
-bvtdirect.o : ../vtmop/src/bVTdirect.f90 shared_modules.o
-	$(F90) $(COMP) ../vtmop/src/bVTdirect.f90 -o bvtdirect.o
+bvtdirect.o : $(VTMOPPATH)/bVTdirect.f90 shared_modules.o
+	$(FORT) $(CFLAGS) $(OPTS) $(VTMOPPATH)/bVTdirect.f90 -o bvtdirect.o
 
-shared_modules.o : ../vtmop/src/shared_modules.f90
-	$(F90) $(COMP) ../vtmop/src/shared_modules.f90 -o shared_modules.o
+shared_modules.o : $(VTMOPPATH)/shared_modules.f90
+	$(FORT) $(CFLAGS) $(OPTS) $(VTMOPPATH)/shared_modules.f90 -o shared_modules.o
 
-slatec.o : ../vtmop/src/slatec.f
-	$(F77) $(COMP) ../vtmop/src/slatec.f -o slatec.o
-
-lapack.o : ../vtmop/src/lapack.f
-	$(F77) $(COMP) ../vtmop/src/lapack.f -o lapack.o
-
-blas.o : ../vtmop/src/blas.f
-	$(F77) $(COMP) ../vtmop/src/blas.f -o blas.o
+slatec.o : $(VTMOPPATH)/slatec.f
+	$(FORT) $(CFLAGS) $(LEGACY) $(OPTS) $(VTMOPPATH)/slatec.f -o slatec.o
 
 clean :
 	rm -f *.o *.mod delaunay_graph_test_s delaunay_graph_test_p
