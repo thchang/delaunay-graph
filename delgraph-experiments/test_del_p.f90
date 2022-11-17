@@ -4,69 +4,44 @@ USE OMP_LIB
 
 IMPLICIT NONE
 
-INTEGER :: D ! Problem dim
-INTEGER :: N ! Problem size
+INTEGER, PARAMETER :: D = 8 ! Problem dim
+INTEGER, PARAMETER :: N = 1406 ! Problem size
+CHARACTER(LEN=50), PARAMETER :: FILENAME = &
+                            "../data-files/homogeneous_fayans_pf.csv"
+CHARACTER(LEN=30), PARAMETER :: OUTFILE = "fayans_timing_results.csv"
 
-REAL(KIND=R8), ALLOCATABLE :: PTS(:,:) ! Dataset
-LOGICAL, ALLOCATABLE :: GRAPH(:,:) ! Resulting graph
+REAL(KIND=R8) :: PTS(D,N) ! Matrix for holding dataset
+LOGICAL :: GRAPH(N,N) ! Matrix for holding graph
 
-CHARACTER(LEN=2) :: DIMNUM, FILENUM ! For constructing input filename
-CHARACTER(LEN=30) :: OUTFILE ! Name of output file
-CHARACTER(LEN=50) :: FILENAME ! Name of input file
 INTEGER :: IERR ! Error flag
-INTEGER :: I, J ! Iteration counters
-INTEGER :: REPNUM ! Repetition counter
+INTEGER :: I ! Iteration counters
+INTEGER :: NTHREADS ! Number of threads in the current team
 REAL(KIND=R8) :: TICK, TOCK ! Timing variables
 
-! Loop over all valid dimensions
-DO D = 4, 20, 4
-!D = 2
-    ! Generate filename for output file
-    IF (D < 10) THEN
-        WRITE(DIMNUM, "(I1)") D
-    ELSE
-        WRITE(DIMNUM, "(I2)") D
-    END IF
-    OUTFILE = "delgraph_dgp_results_" // TRIM(DIMNUM) // "D" // ".csv"
-    OPEN(98, FILE=TRIM(OUTFILE), STATUS="new")
-    WRITE(98,"(A)") "200,400,600,800,1000,1200,1400,1600,1800,2000"
-    CLOSE(98)
-    ! 5 repetitions
-    DO REPNUM = 1, 5
-    !REPNUM = 1
-        OPEN(98, FILE=TRIM(OUTFILE), STATUS="old", POSITION="append")
-        ! loop over all valid problem sizes
-        DO N = 200, 2000, 200
-        !N = 2000
-            ! Allocate memory for this problem size
-            ALLOCATE(PTS(D, N), GRAPH(N, N), STAT=IERR)
-            IF (IERR .NE. 0) PRINT *, "Error"
-            ! Generate filename to open
-            WRITE(FILENUM, "(I1)") REPNUM
-            FILENAME = "../data-files/" // TRIM(DIMNUM) // "D_data_" // TRIM(FILENUM) // ".csv"
-            ! Open and read data from csv file
-            OPEN(99, FILE=TRIM(FILENAME), STATUS="old")
-            DO I = 1, N
-                READ(99, *) PTS(:,I)
-            END DO
-            CLOSE(99)
-            ! Calculate the Delaunay graph and time it
-            TICK = OMP_GET_WTIME()
-            CALL DELAUNAYGRAPH(D, N, PTS, GRAPH, IERR, PMODE=.TRUE.)
-            TOCK = OMP_GET_WTIME()
-            TOCK = TOCK - TICK
-            ! Write output to OUTFILE file
-            WRITE(98, "(F10.3)", ADVANCE="no") TOCK
-            IF (N < 2000) THEN
-                WRITE(98, "(A)", ADVANCE="no") ","
-            ELSE
-                WRITE(98, "(A)", ADVANCE="no") "\n"
-            END IF
-            ! Free memory
-            DEALLOCATE(PTS, GRAPH)
-            PRINT *, "Finished rep ", REPNUM, " -- N: ", N, " D: ", D
-        END DO
-        CLOSE(98)
-    END DO
+! Open and read data from input file
+OPEN(99, FILE=TRIM(FILENAME), STATUS="old")
+DO I = 1, N
+    READ(99, *) PTS(:,I)
 END DO
+CLOSE(99)
+! Calculate the Delaunay graph and time it
+TICK = OMP_GET_WTIME()
+CALL DELAUNAYGRAPH(D, N, PTS, GRAPH, IERR, PMODE=.TRUE.)
+TOCK = OMP_GET_WTIME()
+TOCK = TOCK - TICK
+! Print error messages
+IF (IERR .NE. 0) WRITE(*,*) "An error has occurred: ", IERR
+! Get the number of threads in this team
+NTHREADS = OMP_GET_MAX_THREADS()
+! Write output to OUTFILE file
+IF (NTHREADS .EQ. 1) THEN
+    OPEN(98, FILE=TRIM(OUTFILE), STATUS="new")
+ELSE
+    OPEN(98, FILE=TRIM(OUTFILE), STATUS="old", POSITION="append")
+END IF
+WRITE(98, "(I3)", ADVANCE="no") NTHREADS
+WRITE(98, "(A)", ADVANCE="no") ","
+WRITE(98, "(F10.3)", ADVANCE="no") TOCK
+CLOSE(98)
+PRINT *, "Finished rep with NTHREADS=", NTHREADS, " in ", TOCK
 END PROGRAM TEST_DELAUNAYGRAPH_P
