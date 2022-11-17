@@ -18,7 +18,7 @@ REAL(KIND=R8) :: TICK, TOCK ! Timing variables
 
 REPNUM = 1
     D = 4
-        N = 500
+        N = 200
             ! Allocate memory for this problem size
             ALLOCATE(PTS(D, N), GRAPH(N, N), STAT=IERR)
             IF (IERR .NE. 0) PRINT *, "Error"
