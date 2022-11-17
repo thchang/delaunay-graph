@@ -24,19 +24,19 @@ int main()
   std::chrono::time_point<std::chrono::high_resolution_clock> start, stop;
   std::chrono::duration<double> dur;
 
-  // Declare a 2D Delaunay triangulation object named "T4"
+  // Declare a 4D Delaunay triangulation object named "T4"
   typedef CGAL::Delaunay_triangulation<CGAL::Epick_d<
                                        CGAL::Dimension_tag<4> > > T4;
-  // Declare a 4D Delaunay triangulation object named "T8"
+  // Declare a 8D Delaunay triangulation object named "T8"
   typedef CGAL::Delaunay_triangulation<CGAL::Epick_d<
                                        CGAL::Dimension_tag<8> > > T8;
-  // Declare a 6D Delaunay triangulation object named "T12"
+  // Declare a 12D Delaunay triangulation object named "T12"
   typedef CGAL::Delaunay_triangulation<CGAL::Epick_d<
                                        CGAL::Dimension_tag<12> > > T12;
-  // Declare a 8D Delaunay triangulation object named "T16"
+  // Declare a 16D Delaunay triangulation object named "T16"
   typedef CGAL::Delaunay_triangulation<CGAL::Epick_d<
                                        CGAL::Dimension_tag<16> > > T16;
-  // Declare a 10D Delaunay triangulation object named "T20"
+  // Declare a 20D Delaunay triangulation object named "T20"
   typedef CGAL::Delaunay_triangulation<CGAL::Epick_d<
                                        CGAL::Dimension_tag<20> > > T20;
   // Declare iterators to mark positions in the dataset to add from
@@ -57,7 +57,7 @@ int main()
   fprintf(outFile, "200,  600,  1000,  1400,  1800\n");
   fclose(outFile);
 
-  // Repeate for 5 iterations
+  // Repeat for 5 iterations
   for (int num_iter = 1; num_iter <= 5; num_iter++) {
     // Open the appropriate file
     filename = "../../data-files/" + std::to_string(d) + "D_data_";

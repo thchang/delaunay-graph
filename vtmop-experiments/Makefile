@@ -7,13 +7,10 @@ VTMOPPATH = ../vtmop/src
 OBJS = vtmop.o linear_shepard.o svtdirect.o bvtdirect.o \
 	shared_modules.o delsparse.o qnstop.o slatec.o
 
-all: delaunay_graph_test_s delaunay_graph_test_p
+all: vtmop_test_s
 
-delaunay_graph_test_s : test_del_s.f90 $(OBJS)
-	$(FORT) test_del_s.f90 $(OPTS) $(OBJS) $(LIBS) -o delaunay_graph_test_s
-
-delaunay_graph_test_p : test_del_p.f90 $(OBJS)
-	$(FORT) test_del_p.f90 $(OPTS) $(OBJS) $(LIBS) -o delaunay_graph_test_p
+vtmop_test_s : test_vtmop_s.f90 $(OBJS)
+	$(FORT) test_vtmop_s.f90 $(OPTS) $(OBJS) $(LIBS) -o vtmop_test_s
 
 vtmop.o : $(VTMOPPATH)/vtmop.f90 delsparse.o linear_shepard.o svtdirect.o \
 	bvtdirect.o qnstop.o
@@ -41,4 +38,4 @@ slatec.o : $(VTMOPPATH)/slatec.f
 	$(FORT) $(CFLAGS) $(LEGACY) $(OPTS) $(VTMOPPATH)/slatec.f -o slatec.o
 
 clean :
-	rm -f *.o *.mod delaunay_graph_test_s delaunay_graph_test_p
+	rm -f *.o *.mod test_vtmop_s

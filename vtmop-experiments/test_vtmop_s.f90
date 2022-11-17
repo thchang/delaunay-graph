@@ -1,4 +1,9 @@
-PROGRAM TEST_DELAUNAYGRAPH_P
+! Use the serial implementation of DELAUNAYGRAPH from VTMOP to solve
+! the test problems in base/data-files/
+!
+! Time results with OMP_GET_WTIME(), and dump to csv file:
+!    vtmop_results_dD.csv
+PROGRAM TEST_DELAUNAYGRAPH_S
 USE VTMOP_LIB
 USE OMP_LIB
 
@@ -27,7 +32,7 @@ DO D = 4, 20, 4
     ELSE
         WRITE(DIMNUM, "(I2)") D
     END IF
-    OUTFILE = "vtmop_dgp_results_" // TRIM(DIMNUM) // "D" // ".csv"
+    OUTFILE = "vtmop_results_" // TRIM(DIMNUM) // "d" // ".csv"
     OPEN(98, FILE=TRIM(OUTFILE), STATUS="new")
     WRITE(98,"(A)") "200,600,1000,1400,1800"
     CLOSE(98)
@@ -52,7 +57,7 @@ DO D = 4, 20, 4
             CLOSE(99)
             ! Calculate the Delaunay graph and time it
             TICK = OMP_GET_WTIME()
-            CALL DELAUNAYGRAPH(D, N, PTS, GRAPH, IERR, PMODE=.TRUE.)
+            CALL DELAUNAYGRAPH(D, N, PTS, GRAPH, IERR, PMODE=.FALSE.)
             TOCK = OMP_GET_WTIME()
             TOCK = TOCK - TICK
             ! Write output to OUTFILE file
@@ -70,4 +75,4 @@ DO D = 4, 20, 4
         CLOSE(98)
     END DO
 END DO
-END PROGRAM TEST_DELAUNAYGRAPH_P
+END PROGRAM TEST_DELAUNAYGRAPH_S
