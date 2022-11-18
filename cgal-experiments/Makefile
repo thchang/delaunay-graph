@@ -1,6 +1,6 @@
 CGALPATH = ../../cgal
 
-all : 4d-graph/test_cgal_4d 8d-graph/test_cgal_8d 12d-graph/test_cgal_12d 16d-graph/test_cgal_16d 20d-graph/test_cgal_20d
+all : 4d-graph/test_cgal_4d 8d-graph/test_cgal_8d 12d-graph/test_cgal_12d 16d-graph/test_cgal_16d 20d-graph/test_cgal_20d 12d-graph/test_cgal_12d 
 
 4d-graph/test_cgal_4d : 4d-graph/test_cgal_4d.cpp
 	cd 4d-graph && $(CGALPATH)/Scripts/scripts/cgal_create_CMakeLists -s test_cgal_4d && cmake -DCGAL_DIR=$(CGALPATH) -DCMAKE_BUILD_TYPE=Release . && make
