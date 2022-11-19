@@ -48,6 +48,48 @@ in our experiments, you will need:
  * Python 3.6+
  * numpy
 
+## Building and Testing
+
+### Cloning
+
+First, clone this repository from GitHub.
+
+### Building each subdirectory
+
+Then, make sure that you have all of the required dependencies for
+the specific subdirectory that you want to build.
+If you are unsure, check the ``REQUIREMENTS`` list in that specific
+subdirectory.
+
+Finally, use the included GNU ``Makefile`` in each subdirectory to build
+its binary files.
+
+The exceptions to this rule are the submodule directories:
+ * ``cgal``,
+ * ``src/DelaunaySparse``, and
+ * ``vtmop``
+which are not explicitly part of this project, but fetched automatically
+to reduce the dependency load.
+
+Also the ``data-files`` subdirectory contains only a single Python script
+for generating data files used by other directories.
+You must generate these files before running the code in *any* of the
+other subdirectories.
+
+Finally, the ``results`` subdirectory contains only performance data.
+
+### Testing
+
+You can run the sample executables in the ``src`` directory to make sure
+that ``DelaunayGraph`` has built correctly.
+
+First, make sure that the ``data-files`` have been generated, then
+run the following command:
+
+```
+make test
+```
+
 ## Directory Structure
 
 This repository is divided into the following subdirectories.

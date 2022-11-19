@@ -6,6 +6,8 @@ LEGACY = -nostand
 DELSPPATH = ./DelaunaySparse/src
 
 all: test_del_s test_del_p
+
+test: test_del_s test_del_p
 	./test_del_s
 	export OMP_NUM_THREADS=4 && ./test_del_p
 	diff result_serial.txt result_parallel.txt
