@@ -16,7 +16,7 @@ CHARACTER(LEN=50) :: FILENAME ! Name of input file
 INTEGER :: BATCHSIZES(4) ! Short list of batch sizes to try
 INTEGER :: IBATCH ! Batch size
 INTEGER :: IERR ! Error flag
-INTEGER :: I, J ! Iteration counters
+INTEGER :: I, J, K ! Iteration counters
 INTEGER :: REPNUM ! Repetition counter
 REAL(KIND=R8) :: TICK, TOCK ! Timing variables
 
@@ -46,7 +46,8 @@ I = 4
     DO REPNUM = 1, 5
         OPEN(98, FILE=TRIM(OUTFILE), STATUS="old", POSITION="append")
         ! loop over all valid problem sizes
-        DO IBATCH = N(I) / 4, 4 * N(I), N(I) / 4
+        DO J = 1, 4
+            IBATCH = BATCHSIZES(J)
             ! Allocate memory for this problem size
             ALLOCATE(PTS(D(I), N(I)), GRAPH(N(I), N(I)), STAT=IERR)
             IF (IERR .NE. 0) PRINT *, "Error"
@@ -55,8 +56,8 @@ I = 4
             FILENAME = "../data-files/16D_data_" // TRIM(FILENUM) // ".csv"
             ! Open and read data from csv file
             OPEN(99, FILE=TRIM(FILENAME), STATUS="old")
-            DO J = 1, N(I)
-                READ(99, *) PTS(:,J)
+            DO K = 1, N(I)
+                READ(99, *) PTS(:,K)
             END DO
             CLOSE(99)
             ! Calculate the Delaunay graph and time it
