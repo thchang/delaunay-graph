@@ -5,6 +5,7 @@
 #include <CGAL/Delaunay_triangulation.h>
 #include <iostream>
 #include <string>
+#include <boost/algorithm/string/erase.hpp>
 #include <vector>
 #include <fstream>
 #include <chrono>
@@ -38,7 +39,6 @@ int main()
   // Create temp variables for storing data
   std::vector<std::string> row;
   std::string line, word;
-  double *tempPt = new double[d];
 
   // Print file headers
   FILE *outFile = fopen("cgal_fayans_results.csv", "w");
@@ -48,7 +48,7 @@ int main()
   // Repeate for 1 iterations
   int num_iter = 1;
     // Open the appropriate file
-    filename = "../../data-files/homogeneous_fayans_data.csv";
+    filename = "../../data-files/homogeneous_fayans_pf.csv";
     fin.open(filename, std::ios::in);
 
     // Read the Data from the file as String Vector
@@ -62,22 +62,29 @@ int main()
       std::stringstream s(line);
       // read every column data of a row and
       // store it in a string variable, 'word'
-      while (std::getline(s, word, ' ')) {
+      while (std::getline(s, word, ',')) {
           // add all the column data
           // of a row to a vector
           row.push_back(word);
       }
       // convert string to float and add to point array
+      double *tempPt = new double[d];
       for (int j=0; j<d; j++) {
+        // strip various whitespace characters from row[j]
+        boost::algorithm::erase_all(row[j], "^M");
+        boost::algorithm::erase_all(row[j], " ");
+        boost::algorithm::erase_all(row[j], "\n");
+        // std::cout << row[j] << std::endl; // DEBUG line
         tempPt[j] = std::stod(row[j]);
       }
       // add point array to vector
       T8::Point p(&tempPt[0], &tempPt[d]);
       points.push_back(p);
+    }
     fin.close();
 
     // Time inserting all N points into the Delaunay graph
-    int n = N
+    int n = N;
       // Create a new empty triangulation
       T8 dt(d);
       start_it = points.begin();
@@ -95,9 +102,8 @@ int main()
         printf("WARNING: %d pts given but only %d were inserted", n, num_pts);
  
       // Print output
-      FILE *outFile = fopen("cgal_fayans_results.csv", "a");
+      outFile = fopen("cgal_fayans_results.csv", "a");
       fprintf(outFile, "%lf", dur.count());
       fclose(outFile);
-  }
   return 0;
 }

@@ -9,8 +9,8 @@ CGALPATH = ../../cgal
 
 all: delgraph_fayans_test cgal-run/test_cgal_fayans
 
-delgraph_fayans_test: test_del_p.f90 delgraph.o delsparse.o slatec.o
-	$(FORT) $(OPTS) test_del_p.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_fayans_test
+delgraph_fayans_test: test_delgraph_fayans.f90 delgraph.o delsparse.o slatec.o
+	$(FORT) $(OPTS) test_delgraph_fayans.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_fayans_test
 
 delgraph.o: $(DELGRAPHPATH)/delgraph.f90 delsparse.o
 	$(FORT) $(CFLAGS) $(OPTS) $(DELGRAPHPATH)/delgraph.f90 -o delgraph.o
