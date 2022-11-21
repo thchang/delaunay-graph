@@ -27,8 +27,9 @@ If you use it in your own work, please cite their paper:
 
 ```
 
-Please note that the above dataset has been transformed from its original
-version, using the noninvertible projection described in Section 3.1 of:
+Note that the above dataset has been transformed from its original version
+by rescaling all objectives to the unit cube then applying the noninvertible
+projection described in Section 3.1 of:
 
 ```
 @article{chang2022,
