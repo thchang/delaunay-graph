@@ -5,7 +5,7 @@ USE OMP_LIB
 IMPLICIT NONE
 
 INTEGER, PARAMETER :: D = 8 ! Problem dim
-INTEGER, PARAMETER :: N = 1406 ! Problem size
+INTEGER, PARAMETER :: N = 1510 ! Problem size
 CHARACTER(LEN=50), PARAMETER :: FILENAME = &
                             "../data-files/homogeneous_fayans_pf.csv"
 CHARACTER(LEN=30), PARAMETER :: OUTFILE = "fayans_timing_results.csv"
