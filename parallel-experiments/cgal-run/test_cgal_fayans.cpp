@@ -41,7 +41,7 @@ int main()
   std::string line, word;
 
   // Print file headers
-  FILE *outFile = fopen("cgal_fayans_results.csv", "w");
+  FILE *outFile = fopen("cgal_results_fayans.csv", "w");
   fprintf(outFile, "1\n");
   fclose(outFile);
 
@@ -102,7 +102,7 @@ int main()
         printf("WARNING: %d pts given but only %d were inserted", n, num_pts);
  
       // Print output
-      outFile = fopen("cgal_fayans_results.csv", "a");
+      outFile = fopen("cgal_results_fayans.csv", "a");
       fprintf(outFile, "%lf", dur.count());
       fclose(outFile);
   return 0;

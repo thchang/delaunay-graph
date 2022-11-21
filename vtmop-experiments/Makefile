@@ -7,10 +7,22 @@ VTMOPPATH = ../vtmop/src
 OBJS = vtmop.o linear_shepard.o svtdirect.o bvtdirect.o \
 	shared_modules.o delsparse.o qnstop.o slatec.o
 
-all: vtmop_test_s
+all: vtmop_test_4d vtmop_test_8d vtmop_test_12d vtmop_test_16d vtmop_test_20d
 
-vtmop_test_s : test_vtmop_s.f90 $(OBJS)
-	$(FORT) test_vtmop_s.f90 $(OPTS) $(OBJS) $(LIBS) -o vtmop_test_s
+vtmop_test_4d : test_vtmop_4d.f90 $(OBJS)
+	$(FORT) test_vtmop_4d.f90 $(OPTS) $(OBJS) $(LIBS) -o vtmop_test_4d
+
+vtmop_test_8d : test_vtmop_8d.f90 $(OBJS)
+	$(FORT) test_vtmop_8d.f90 $(OPTS) $(OBJS) $(LIBS) -o vtmop_test_8d
+
+vtmop_test_12d : test_vtmop_12d.f90 $(OBJS)
+	$(FORT) test_vtmop_12d.f90 $(OPTS) $(OBJS) $(LIBS) -o vtmop_test_12d
+
+vtmop_test_16d : test_vtmop_16d.f90 $(OBJS)
+	$(FORT) test_vtmop_16d.f90 $(OPTS) $(OBJS) $(LIBS) -o vtmop_test_16d
+
+vtmop_test_20d : test_vtmop_20d.f90 $(OBJS)
+	$(FORT) test_vtmop_20d.f90 $(OPTS) $(OBJS) $(LIBS) -o vtmop_test_20d
 
 vtmop.o : $(VTMOPPATH)/vtmop.f90 delsparse.o linear_shepard.o svtdirect.o \
 	bvtdirect.o qnstop.o

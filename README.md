@@ -121,6 +121,9 @@ list, and GNU ``Makefile``:
  * ``cgal-experiments`` : contains the code for reproducing all serial
    experiments involving ``CGAL`` implementation, as described in
    Section 4 of the paper.
+ * ``delgraph-experiments`` : contains the code for reproducing all parallel
+   scaling experiments involving the ``data-files/homogeneous_fayans_pf.csv``
+   dataset, as described in Section 5 of the paper.
  * ``performance-results`` contains the raw output from our performance
    results, collected by running the code and scripts in the various
    experiment directories on the HPC machine ``Bebop``.
