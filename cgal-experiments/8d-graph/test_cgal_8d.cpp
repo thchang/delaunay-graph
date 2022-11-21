@@ -53,7 +53,7 @@ int main()
   double *tempPt = new double[d];
 
   // Print file headers
-  FILE *outFile = fopen("results.txt", "w");
+  FILE *outFile = fopen("results.csv", "w");
   fprintf(outFile, "200,  600,  1000,  1400,  1800\n");
   fclose(outFile);
 
@@ -108,7 +108,7 @@ int main()
         printf("WARNING: %d pts given but only %d were inserted", n, num_pts);
  
       // Print output
-      FILE *outFile = fopen("results.txt", "a");
+      FILE *outFile = fopen("results.csv", "a");
       fprintf(outFile, "%lf", dur.count());
       if (n < N)
         fprintf(outFile, ",");

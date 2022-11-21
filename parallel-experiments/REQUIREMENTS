@@ -1,3 +1,10 @@
 Intel Fortran (ifort) compiler (or other Fortran 2003+ compiler)
 Intel MKL -OR- Blas & Lapack
 GNU Make
+
+GNU C++ compiler (gcc/gpp) or other C++ 14+ compiler
+CMake
+Boost
+GMP
+MPFR
+eigen3/Eigen
