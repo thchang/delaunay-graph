@@ -6,13 +6,22 @@ LEGACY = -nostand
 DELGRAPHPATH = ../src
 DELSPPATH = $(DELGRAPHPATH)/DelaunaySparse/src
 
-all: delgraph_serial_test delgraph_parallel_test
+all: delgraph_test_4d delgraph_test_8d delgraph_test_12d delgraph_test_16d delgraph_test_20d
 
-delgraph_serial_test: test_del_s.f90 delgraph.o delsparse.o slatec.o
-	$(FORT) $(OPTS) test_del_s.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_serial_test
+delgraph_test_4d: test_del_s_4d.f90 delgraph.o delsparse.o slatec.o
+	$(FORT) $(OPTS) test_del_s_4d.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_test_4d
 
-delgraph_parallel_test: test_del_p.f90 delgraph.o delsparse.o slatec.o
-	$(FORT) $(OPTS) test_del_p.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_parallel_test
+delgraph_test_8d: test_del_s_8d.f90 delgraph.o delsparse.o slatec.o
+	$(FORT) $(OPTS) test_del_s_8d.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_test_8d
+
+delgraph_test_12d: test_del_s_12d.f90 delgraph.o delsparse.o slatec.o
+	$(FORT) $(OPTS) test_del_s_12d.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_test_12d
+
+delgraph_test_16d: test_del_s_16d.f90 delgraph.o delsparse.o slatec.o
+	$(FORT) $(OPTS) test_del_s_16d.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_test_16d
+
+delgraph_test_20d: test_del_s_20d.f90 delgraph.o delsparse.o slatec.o
+	$(FORT) $(OPTS) test_del_s_20d.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_test_20d
 
 delgraph.o: $(DELGRAPHPATH)/delgraph.f90 delsparse.o
 	$(FORT) $(CFLAGS) $(OPTS) $(DELGRAPHPATH)/delgraph.f90 -o delgraph.o
@@ -24,4 +33,4 @@ slatec.o : $(DELSPPATH)/slatec.f
 	$(FORT) $(CFLAGS) $(OPTS) $(LEGACY) $(DELSPPATH)/slatec.f -o slatec.o
 
 clean:
-	rm -f *.o *.mod delgraph_serial_test delgraph_parallel_test
+	rm -f *.o *.mod delgraph_test_4d delgraph_test_8d delgraph_test_12d delgraph_test_16d delgraph_test_20d

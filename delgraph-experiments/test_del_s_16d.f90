@@ -19,15 +19,15 @@ INTEGER :: REPNUM ! Repetition counter
 REAL(KIND=R8) :: TICK, TOCK ! Timing variables
 
 ! Loop over all valid dimensions
-DO D = 4, 20, 4
-!D = 2
+!DO D = 4, 20, 4
+D = 16
     ! Generate filename for output file
     IF (D < 10) THEN
         WRITE(DIMNUM, "(I1)") D
     ELSE
         WRITE(DIMNUM, "(I2)") D
     END IF
-    OUTFILE = "delgraph_dgs_results_" // TRIM(DIMNUM) // "D" // ".csv"
+    OUTFILE = "delgraph_results_" // TRIM(DIMNUM) // "d" // ".csv"
     OPEN(98, FILE=TRIM(OUTFILE), STATUS="new")
     WRITE(98,"(A)") "200,600,1000,1400,1800"
     CLOSE(98)
@@ -69,5 +69,5 @@ DO D = 4, 20, 4
         END DO
         CLOSE(98)
     END DO
-END DO
+!END DO
 END PROGRAM TEST_DELAUNAYGRAPH_S
