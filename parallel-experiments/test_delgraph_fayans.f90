@@ -8,7 +8,7 @@ INTEGER, PARAMETER :: D = 8 ! Problem dim
 INTEGER, PARAMETER :: N = 1510 ! Problem size
 CHARACTER(LEN=50), PARAMETER :: FILENAME = &
                             "../data-files/homogeneous_fayans_pf.csv"
-CHARACTER(LEN=30), PARAMETER :: OUTFILE = "fayans_timing_results.csv"
+CHARACTER(LEN=30), PARAMETER :: OUTFILE = "delgraph_fayans_results.csv"
 
 REAL(KIND=R8) :: PTS(D,N) ! Matrix for holding dataset
 LOGICAL :: GRAPH(N,N) ! Matrix for holding graph
