@@ -17,3 +17,7 @@ with the following convention:
    Section 4; and
  - ``*_results_fayans.csv`` correspond to the parallel scaling experiments,
    from Section 5.
+
+All corresponding input data files, whose Delaunay graph computation was
+timed to produce these results either exist or can be generated from the
+``../data-files`` directory.
