@@ -126,7 +126,7 @@ list, and GNU ``Makefile``:
    dataset, as described in Section 5 of the paper.
  * ``performance-results`` contains the raw output from our performance
    results, collected by running the code and scripts in the various
-   experiment directories on the HPC machine ``Bebop``.
+   experiment directories on the HPC machine ``XXX``.
 
 Note that the following three subdirectories are submodules, which are not
 explicitly part of this project:
