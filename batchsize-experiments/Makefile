@@ -24,4 +24,4 @@ slatec.o : $(DELSPPATH)/slatec.f
 	$(FORT) $(CFLAGS) $(OPTS) $(LEGACY) $(DELSPPATH)/slatec.f -o slatec.o
 
 clean:
-	rm -f *.o *.mod samples samplep batchs batchl
+	rm -f *.o *.mod batchs batchl

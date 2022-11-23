@@ -50,4 +50,4 @@ slatec.o : $(VTMOPPATH)/slatec.f
 	$(FORT) $(CFLAGS) $(LEGACY) $(OPTS) $(VTMOPPATH)/slatec.f -o slatec.o
 
 clean :
-	rm -f *.o *.mod test_vtmop_s
+	rm -f *.o *.mod vtmop_test_*d
