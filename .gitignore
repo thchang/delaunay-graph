@@ -32,3 +32,6 @@ parallel-experiments/cgal-run/CMakeLists.txt
 parallel-experiments/cgal-run/CMakeLists.txt.bak
 parallel-experiments/cgal-run/CMakeFiles/*
 parallel-experiments/cgal-run/cmake_install.cmake
+slurm_*.sh
+*.out
+*.error
