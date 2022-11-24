@@ -8,20 +8,20 @@ DELSPPATH = $(DELGRAPHPATH)/DelaunaySparse/src
 
 all: delgraph_test_4d delgraph_test_8d delgraph_test_12d delgraph_test_16d delgraph_test_20d
 
-delgraph_test_4d: test_del_s_4d.f90 delgraph.o delsparse.o slatec.o
-	$(FORT) $(OPTS) test_del_s_4d.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_test_4d
+delgraph_test_4d: test_delgraph_4d.f90 delgraph.o delsparse.o slatec.o
+	$(FORT) $(OPTS) test_delgraph_4d.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_test_4d
 
-delgraph_test_8d: test_del_s_8d.f90 delgraph.o delsparse.o slatec.o
-	$(FORT) $(OPTS) test_del_s_8d.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_test_8d
+delgraph_test_8d: test_delgraph_8d.f90 delgraph.o delsparse.o slatec.o
+	$(FORT) $(OPTS) test_delgraph_8d.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_test_8d
 
-delgraph_test_12d: test_del_s_12d.f90 delgraph.o delsparse.o slatec.o
-	$(FORT) $(OPTS) test_del_s_12d.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_test_12d
+delgraph_test_12d: test_delgraph_12d.f90 delgraph.o delsparse.o slatec.o
+	$(FORT) $(OPTS) test_delgraph_12d.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_test_12d
 
-delgraph_test_16d: test_del_s_16d.f90 delgraph.o delsparse.o slatec.o
-	$(FORT) $(OPTS) test_del_s_16d.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_test_16d
+delgraph_test_16d: test_delgraph_16d.f90 delgraph.o delsparse.o slatec.o
+	$(FORT) $(OPTS) test_delgraph_16d.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_test_16d
 
-delgraph_test_20d: test_del_s_20d.f90 delgraph.o delsparse.o slatec.o
-	$(FORT) $(OPTS) test_del_s_20d.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_test_20d
+delgraph_test_20d: test_delgraph_20d.f90 delgraph.o delsparse.o slatec.o
+	$(FORT) $(OPTS) test_delgraph_20d.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o delgraph_test_20d
 
 delgraph.o: $(DELGRAPHPATH)/delgraph.f90 delsparse.o
 	$(FORT) $(CFLAGS) $(OPTS) $(DELGRAPHPATH)/delgraph.f90 -o delgraph.o

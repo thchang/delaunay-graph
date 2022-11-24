@@ -29,14 +29,14 @@ D = 12
     END IF
     OUTFILE = "delgraph_results_" // TRIM(DIMNUM) // "d" // ".csv"
     OPEN(98, FILE=TRIM(OUTFILE), STATUS="new")
-    WRITE(98,"(A)") "200,600,1000,1400,1800"
+    WRITE(98,"(A)") "200,600,1000,1400"
     CLOSE(98)
     ! 5 repetitions
     DO REPNUM = 1, 5
     !REPNUM = 1
         OPEN(98, FILE=TRIM(OUTFILE), STATUS="old", POSITION="append")
         ! loop over all valid problem sizes
-        DO N = 200, 1800, 400
+        DO N = 200, 1400, 400
         !N = 2000
             ! Allocate memory for this problem size
             ALLOCATE(PTS(D, N), GRAPH(N, N), STAT=IERR)
@@ -57,10 +57,10 @@ D = 12
             TOCK = TOCK - TICK
             ! Write output to OUTFILE file
             WRITE(98, "(F10.3)", ADVANCE="no") TOCK
-            IF (N < 1800) THEN
+            IF (N < 1400) THEN
                 WRITE(98, "(A)", ADVANCE="no") ","
             ELSE
-                WRITE(98, "(A)", ADVANCE="no") "\n"
+                WRITE(98, "(A)") ""
             END IF
             ! Free memory
             DEALLOCATE(PTS, GRAPH)

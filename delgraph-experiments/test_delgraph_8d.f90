@@ -20,7 +20,7 @@ REAL(KIND=R8) :: TICK, TOCK ! Timing variables
 
 ! Loop over all valid dimensions
 !DO D = 4, 20, 4
-D = 4
+D = 8
     ! Generate filename for output file
     IF (D < 10) THEN
         WRITE(DIMNUM, "(I1)") D
@@ -60,7 +60,7 @@ D = 4
             IF (N < 1800) THEN
                 WRITE(98, "(A)", ADVANCE="no") ","
             ELSE
-                WRITE(98, "(A)", ADVANCE="no") "\n"
+                WRITE(98, "(A)") ""
             END IF
             ! Free memory
             DEALLOCATE(PTS, GRAPH)
