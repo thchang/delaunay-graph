@@ -41,7 +41,7 @@ D = 16
     !REPNUM = 1
         OPEN(98, FILE=TRIM(OUTFILE), STATUS="old", POSITION="append")
         ! loop over all valid problem sizes
-        DO N = 200, 200, 400
+        DO N = 200, 600, 400
         !N = 2000
             ! Allocate memory for this problem size
             ALLOCATE(PTS(D, N), GRAPH(N, N), STAT=IERR)
@@ -62,7 +62,7 @@ D = 16
             TOCK = TOCK - TICK
             ! Write output to OUTFILE file
             WRITE(98, "(F12.3)", ADVANCE="no") TOCK
-            IF (N < 200) THEN
+            IF (N < 600) THEN
                 WRITE(98, "(A)", ADVANCE="no") ","
             ELSE
                 WRITE(98, "(A)") ""
