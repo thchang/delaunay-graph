@@ -8,6 +8,8 @@ src/result_parallel.txt
 data-files/*D_data_*.csv
 batchsize-experiments/batchs
 batchsize-experiments/batchl
+batchsize-experiments/time_batchsizes
+batchsize-experiments/delgraph_count
 delgraph-experiments/delgraph_test_*d
 vtmop-experiments/vtmop_test_*d
 cgal-experiments/*d-graph/test_cgal_*d
