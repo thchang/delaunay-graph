@@ -21,7 +21,7 @@ These have been included as submodules of this repo for convenience.
 To fetch all of these submodules, after cloning this repository use:
 
 ```
-git submodule --init --recursive
+git pull --recurse-submodules
 ```
 
 Please note that each of the submodules comes from its own separate
