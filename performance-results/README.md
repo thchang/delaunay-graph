@@ -11,8 +11,10 @@ All files are in CSV format (although due to unformatted print dumps,
 each cell may contain additional whitespace).
 The filenames indicate which experiments the results correspond to,
 with the following convention:
- - ``batch_size_results_*_*.csv`` correspond to the batchsize experiments,
-   from Section 3.1;
+ - ``initial_batch_size_results_*_*.csv`` correspond to the first rount of
+   batchsize experiments from Section 3.1;
+ - ``batch_size_results_*_*.csv`` correspond to the second round of
+    batchsize experiments from Section 3.1;
  - ``*_results_*d.csv`` correspond to the serial scaling experiments, from
    Section 4; and
  - ``*_results_fayans.csv`` correspond to the parallel scaling experiments,
