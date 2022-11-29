@@ -6,8 +6,8 @@ src/test_del_p
 src/result_serial.txt
 src/result_parallel.txt
 data-files/*D_data_*.csv
-batchsize-experiments/batchs
-batchsize-experiments/batchl
+batchsize-experiments/initial_batchs
+batchsize-experiments/initial_batchl
 batchsize-experiments/time_batchsizes
 batchsize-experiments/delgraph_count
 delgraph-experiments/delgraph_test_*d

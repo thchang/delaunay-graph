@@ -21,8 +21,8 @@ INTEGER :: I, J ! Iteration counters
 INTEGER :: REPNUM ! Repetition counter
 REAL(KIND=R8) :: TICK, TOCK ! Timing variables
 
-! Loop over 3 smaller problem sizes
-DO N = 100, 600, 100
+! Loop over 4 small problem sizes
+DO N = 100, 400, 100
     ! Set the 9 batch sizes to try for this problem size
     BATCHSIZES(1) = INT(0.25_R8 * REAL(N, KIND=R8))
     BATCHSIZES(2) = INT(0.5_R8 * REAL(N, KIND=R8))

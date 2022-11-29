@@ -20,7 +20,7 @@ INTEGER :: NSIMPS, NEDGES ! Simplex/edge counters
 INTEGER :: REPNUM ! Repetition counter
 
 ! loop over all valid problem sizes
-DO N = 100, 600, 100
+DO N = 100, 400, 100
     ! Generate filename for output file
     IF (N < 1000) THEN
         WRITE(PSIZE, "(I3)") N

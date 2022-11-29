@@ -6,13 +6,13 @@ LEGACY = -nostand
 DELGRAPHPATH = .
 DELSPPATH = ../src/DelaunaySparse/src
 
-all: batchs batchl time_batchsizes delgraph_count
+all: initial_batchs initial_batchl time_batchsizes delgraph_count
 
-batchs: test_batchsize_small.f90 delgraph.o delsparse.o slatec.o
-	$(FORT) $(OPTS) test_batchsize_small.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o batchs
+initial_batchs: initial_test_batchsize_small.f90 delgraph.o delsparse.o slatec.o
+	$(FORT) $(OPTS) initial_test_batchsize_small.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o initial_batchs
 
-batchl: test_batchsize_large.f90 delgraph.o delsparse.o slatec.o
-	$(FORT) $(OPTS) test_batchsize_large.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o batchl
+initial_batchl: initial_test_batchsize_large.f90 delgraph.o delsparse.o slatec.o
+	$(FORT) $(OPTS) initial_test_batchsize_large.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o initial_batchl
 
 time_batchsizes: time_batchsizes.f90 delgraph.o delsparse.o slatec.o
 	$(FORT) $(OPTS) time_batchsizes.f90 delgraph.o delsparse.o slatec.o $(LIBS) -o time_batchsizes
@@ -30,4 +30,4 @@ slatec.o : $(DELSPPATH)/slatec.f
 	$(FORT) $(CFLAGS) $(OPTS) $(LEGACY) $(DELSPPATH)/slatec.f -o slatec.o
 
 clean:
-	rm -f *.o *.mod delgraph_count time_batchsizes batchs batchl
+	rm -f *.o *.mod delgraph_count time_batchsizes initial_batchs initial_batchl
