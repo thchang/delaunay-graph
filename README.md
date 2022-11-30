@@ -8,9 +8,9 @@ SoCG 2023:
 Anonymous Authors.
 Under review for publication in Symposium on Computational Geometry (SoCG '23)."
 
-The ``PKG_NAME-experiments`` subdirectories also contain all of the
-source code and scripts needed to reproduce the experiments in
-Section 3, 4, and 5 of the paper.
+The ``*-experiments`` subdirectories also contain all of the
+source code and scripts needed to reproduce the corresponding experiments in
+Section 3, 4, 5, and 6 of the paper.
 
 ## Dependencies
 
@@ -124,6 +124,9 @@ list, and GNU ``Makefile``:
  * ``parallel-experiments`` : contains the code for reproducing all parallel
    scaling experiments involving the ``data-files/homogeneous_fayans_pf.csv``
    dataset, as described in Section 5 of the paper.
+ * ``topology-experiments`` : contains the code for reproducing the
+   experiments counting edges and simplices in the solution, as described
+   in Section 6 of the paper.
  * ``performance-results`` contains the raw output from our performance
    results, collected by running the code and scripts in the various
    experiment directories on the HPC machine ``XXX``.
