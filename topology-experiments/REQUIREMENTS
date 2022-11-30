@@ -1,0 +1,3 @@
+Intel Fortran (ifort) compiler (or other Fortran 2003+ compiler)
+Intel MKL -OR- Blas & Lapack
+GNU Make
