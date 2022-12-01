@@ -29,7 +29,7 @@ Please note that each of the submodules comes from its own separate
 GitHub page, which is not affiliated with this page and may carry its
 own license.
 
-In addition to the sumbmodules, to build the ``DelaunayGraph`` code located
+In addition to the submodules, to build the ``DelaunayGraph`` code located
 in the ``src`` directory, you will need the following dependencies:
  * A Fortran 2003+ compliant compiler (``ifort`` is used in our Makefiles)
  * An implementation of Blas and Lapack
