@@ -110,14 +110,14 @@ list, and GNU ``Makefile``:
    The contents of ``data-files`` must be generated before the contents of
    ``src`` can be tested or any of the experiments can be run.
  * ``batchsize-experiments`` : contains the code for reproducing the
-   experiments with varying batch sizes, described in Section 3 of the
+   experiments with varying batch sizes, described in Section 3.1 of the
    accompanying paper.
  * ``delgraph-experiments`` : contains the code for reproducing all serial
    experiments involving the ``DelaunayGraph`` code, as described in
-   Section 4 of the paper.
+   Sections 3.2 and 4 of the paper.
  * ``vtmop-experiments`` : contains the code for reproducing all serial
    experiments involving the ``VTMOP`` implementation, as described in
-   Section 4 of the paper.
+   Section 3.2 of the paper.
  * ``cgal-experiments`` : contains the code for reproducing all serial
    experiments involving ``CGAL`` implementation, as described in
    Section 4 of the paper.
@@ -126,7 +126,9 @@ list, and GNU ``Makefile``:
    dataset, as described in Section 5 of the paper.
  * ``topology-experiments`` : contains the code for reproducing the
    experiments counting edges and simplices in the solution, as described
-   in Section 6 of the paper.
+   in Section 6 of the paper. This directory also contains a modification
+   of the ``delgraph.f90`` file in ``src``, which allows us to record and
+   return topological properties of the solution.
  * ``performance-results`` contains the raw output from our performance
    results, collected by running the code and scripts in the various
    experiment directories on the HPC machine ``XXX``.
