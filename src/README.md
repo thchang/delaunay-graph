@@ -5,7 +5,7 @@ edge-checking algorithm described in the following submission to
 SoCG 2023:
 
 "Computing the Delaunay Graph in High Dimensions.
-Anonymous Authors.
+Tyler H. Chang.
 Under review for publication in Symposium on Computational Geometry (SoCG '23)."
 
 ## Dependencies
@@ -94,10 +94,10 @@ To cite this work, please use:
 ```
 @misc{delaunaygraph
     title={Computing the {D}elaunay Graph in High Dimensions},
-    author={Anonymous Authors},
+    author={Chang, Tyler H.},
     note={Under review, will be updated in the future}
     }
 ```
 
 For questions, please contact:
- * Anonymous Authors (anonymous@authors.net)
+ * Tyler H. Chang (tchang@anl.gov)

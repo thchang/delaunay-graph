@@ -2,8 +2,8 @@
 ! Module and subroutines implementing a fast algorithm for calculating the
 ! Delaunay graph in high dimensions.
 !
-! Forked from https://github.com/vtopt/VTMOP : 11/22 by XXX (XXX)
-! Modified to batch interpolation points     : 11/22 (XXX)
+! Forked from https://github.com/vtopt/VTMOP : 11/22 by Tyler H. Chang (THC)
+! Modified to batch interpolation points     : 11/22 (THC)
 !
 MODULE DELAUNAYGRAPH_MOD
 ! Use the R8 data type from HOMPACK90 for approximately 64-bit precision on

@@ -5,8 +5,9 @@ edge-checking algorithm described in the following submission to
 SoCG 2023:
 
 "Computing the Delaunay Graph in High Dimensions.
-Anonymous Authors.
-Under review for publication in Symposium on Computational Geometry (SoCG '23)."
+Tyler H. Chang.
+Under review for publication in Symposium on Computational
+Geometry (SoCG '23)."
 
 The ``*-experiments`` subdirectories also contain all of the
 source code and scripts needed to reproduce the corresponding experiments in
@@ -131,7 +132,7 @@ list, and GNU ``Makefile``:
    return topological properties of the solution.
  * ``performance-results`` contains the raw output from our performance
    results, collected by running the code and scripts in the various
-   experiment directories on the HPC machine ``XXX``.
+   experiment directories on the HPC machine ``Bebop``.
 
 Note that the following three subdirectories are submodules, which are not
 explicitly part of this project:
@@ -156,10 +157,10 @@ To cite this work, please use:
 ```
 @misc{delaunaygraph
     title={Computing the {D}elaunay Graph in High Dimensions},
-    author={Anonymous Authors},
+    author={Chang, Tyler H.},
     note={Under review, will be updated in the future}
-    }
+}
 ```
 
 For questions, please contact:
- * Anonymous Authors (anonymous@authors.net)
+ * Tyler H. Chang (tchang@anl.gov)

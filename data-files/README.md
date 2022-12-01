@@ -1,11 +1,6 @@
 # Data Files for Delaunay Graph Experiments
 
-This directory contains the data files for the following submission to
-SoCG 2023:
-
-"Computing the Delaunay Graph in High Dimensions.
-Anonymous Authors.
-Under review for publication in Symposium on Computational Geometry (SoCG '23)."
+This directory contains the data files used in our experiments.
 
 ## Real-world Data Sets and Credits
 
@@ -23,8 +18,7 @@ If you use it in your own work, please cite their paper:
         number = {2},
         pages = {024001},
         doi = {10.1088/1361-6471/abd009}
-    }
-
+}
 ```
 
 Note that the above dataset has been transformed from its original version
@@ -42,7 +36,7 @@ projection described in Section 3.1 of:
         articleno={36},
         pages={1-34},
         doi={10.1145/3529258}
-    }
+}
 ```
 
 ## Generating Synthetic Data
