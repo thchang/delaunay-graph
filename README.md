@@ -132,7 +132,7 @@ list, and GNU ``Makefile``:
    return topological properties of the solution.
  * ``performance-results`` contains the raw output from our performance
    results, collected by running the code and scripts in the various
-   experiment directories on the HPC machine ``Bebop``.
+   experiment directories on the HPC machine Bebop.
 
 Note that the following three subdirectories are submodules, which are not
 explicitly part of this project:
@@ -157,10 +157,10 @@ To cite this work, please use:
 ```
 @misc{delaunaygraph
     title={Computing the {D}elaunay Graph in High Dimensions},
-    author={Chang, Tyler H.},
+    author={XXX},
     note={Under review, will be updated in the future}
 }
 ```
 
 For questions, please contact:
- * Tyler H. Chang (tchang@anl.gov)
+ * Tyler H. Chang (XXX)
