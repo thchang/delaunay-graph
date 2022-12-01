@@ -94,7 +94,7 @@ To cite this work, please use:
 ```
 @misc{delaunaygraph
     title={Computing the {D}elaunay Graph in High Dimensions},
-    author={Chang, Tyler H.},
+    author={XXX},
     note={Under review, will be updated in the future}
     }
 ```
