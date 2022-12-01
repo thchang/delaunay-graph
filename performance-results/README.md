@@ -1,11 +1,7 @@
 # DelaunayGraph, VTMOP, and CGAL Performance Results
 
 This repo contains the raw performance results from all experiments,
-as described in Section 3, 4, and 5 of the SoCG '23 submission:
-
-"Computing the Delaunay Graph in High Dimensions.
-Tyler H. Chang.
-Under review for publication in Symposium on Computational Geometry (SoCG '23)."
+as described in Section 3, 4, 5, and 6 of the paper.
 
 All files are in CSV format (although due to unformatted print dumps,
 each cell may contain additional whitespace).
