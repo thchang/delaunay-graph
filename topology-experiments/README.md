@@ -1,4 +1,4 @@
-# DelaunayGraph: Computing the Delaunay Graph in High Dimensions
+# DelaunayGraph High-Dimensional Topologies
 
 This directory contains the code for reproducing the experiments
 that count simplices and edge density ratios, described in Section 6 of the

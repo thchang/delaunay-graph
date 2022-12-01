@@ -1,4 +1,4 @@
-# DelaunayGraph: Computing the Delaunay Graph in High Dimensions
+# DelaunayGraph Batch Size Experiments
 
 This directory contains the code for reproducing the
 experiments with varying batch sizes, described in Section 3.1 of the

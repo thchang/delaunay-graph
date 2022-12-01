@@ -1,4 +1,4 @@
-# DelaunayGraph: Computing the Delaunay Graph in High Dimensions
+# CGAL Experiments
 
 This directory contains the code for reproducing all serial
 experiments involving CGAL, as described in Section 4 of the paper.

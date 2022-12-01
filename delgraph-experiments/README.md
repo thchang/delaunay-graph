@@ -1,4 +1,4 @@
-# DelaunayGraph: Computing the Delaunay Graph in High Dimensions
+# DelaunayGraph Serial Experiments
 
 This directory contains the code for reproducing all serial
 experiments involving the ``DelaunayGraph`` code, as described in

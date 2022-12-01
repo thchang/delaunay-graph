@@ -1,4 +1,4 @@
-# DelaunayGraph: Computing the Delaunay Graph in High Dimensions
+# DelaunayGraph Parallel Experiments and CGAL Reference
 
 This directory contains the code for reproducing all parallel
 scaling experiments involving the ``data-files/homogeneous_fayans_pf.csv``

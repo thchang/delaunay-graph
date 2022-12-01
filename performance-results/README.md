@@ -1,4 +1,4 @@
-# DelaunayGraph: Performance Results
+# DelaunayGraph, VTMOP, and CGAL Performance Results
 
 This repo contains the raw performance results from all experiments,
 as described in Section 3, 4, and 5 of the SoCG '23 submission:

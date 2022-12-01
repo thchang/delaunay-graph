@@ -1,4 +1,4 @@
-# DelaunayGraph: Computing the Delaunay Graph in High Dimensions
+# VTMOP Experiments
 
 This directory contains the code for reproducing all serial
 experiments involving the ``VTMOP`` code, as described in
