@@ -4,7 +4,7 @@ This subdirectory contains the Fortran 2008 source code implementing the
 edge-checking algorithm described in the following arXiv article:
 
 "Computing the Delaunay Graph in High Dimensions.
-XXX.
+Tyler H. Chang.
 arXiv, 2026."
 
 ## Dependencies
@@ -93,11 +93,11 @@ To cite this work, please use:
 ```
 @misc{delaunaygraph
     title={Computing the {D}elaunay Graph in High Dimensions},
-    author={XXX},
+    author={Tyler H. Chang},
     year={2026},
     note={arXiv preprint}
     }
 ```
 
 For questions, please contact:
- * XXX (XXX)
+ * Tyler H. Chang
