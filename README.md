@@ -1,13 +1,11 @@
 # DelaunayGraph: Computing the Delaunay Graph in High Dimensions
 
 This repo contains the Fortran 2008 source code implementing the
-edge-checking algorithm described in the following submission to
-SoCG 2023:
+edge-checking algorithm described in the following arXiv article:
 
 "Computing the Delaunay Graph in High Dimensions.
 XXX.
-Under review for publication in Symposium on Computational
-Geometry (SoCG '23)."
+arXiv, 2026."
 
 The ``*-experiments`` subdirectories also contain all of the
 source code and scripts needed to reproduce the corresponding experiments in
@@ -97,7 +95,7 @@ This repository is divided into the following subdirectories.
 Each subdirectory contains its own ``README.md`` file, ``REQUIREMENTS``
 list, and GNU ``Makefile``:
  * ``src`` : contains the main source code for building the ``DelaunayGraph``
-   edge-checking code, described in the accompanying submission.
+   edge-checking code, described in the accompanying article.
    This directory also contains 2 test-cases, testing each of the serial
    and (OpenMP) parallel implementations and checking their outputs against
    each other to confirm correctness.
@@ -105,7 +103,7 @@ list, and GNU ``Makefile``:
    in the ``data-files`` directory, so note that the sample data files
    must be built first or the ``Makefile``'s test commands will fail.
  * ``data-files`` : contains a copy of the real-world dataset used in
-   Section 5 of the accompanying submission.
+   Section 5 of the accompanying article.
    Additionally, this subdirectory contains a Python script for generating
    all of the synthetic problems using a fixed random seed.
    The contents of ``data-files`` must be generated before the contents of
@@ -158,7 +156,8 @@ To cite this work, please use:
 @misc{delaunaygraph
     title={Computing the {D}elaunay Graph in High Dimensions},
     author={XXX},
-    note={Under review, will be updated in the future}
+    year={2026},
+    note={arXiv preprint}
 }
 ```
 

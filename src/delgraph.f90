@@ -39,7 +39,9 @@ END MODULE DELAUNAYGRAPH_MOD
 
 SUBROUTINE DELAUNAYGRAPH(D, N, PTS, GRAPH, IERR, EPS, IBUDGET, IBATCH, PMODE)
 ! This subroutine produces the Delaunay graph for a set of N points in R^D
-! in polynomial time using DELAUNAYSPARSE. If DELAUNAYSPARSE reports that PTS
+! using DELAUNAYSPARSE. Run times have been observed empirically; a worst-case
+! run-time bound for the algorithm has not been established. If DELAUNAYSPARSE
+! reports that PTS
 ! is embedded in a lower-dimensional linear manifold (error code 31), then
 ! PTS is projected onto the span of its left singular vectors with nonzero
 ! singular values (i.e., principle component analysis).

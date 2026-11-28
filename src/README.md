@@ -1,12 +1,11 @@
 # DelaunayGraph: Computing the Delaunay Graph in High Dimensions
 
 This subdirectory contains the Fortran 2008 source code implementing the
-edge-checking algorithm described in the following submission to
-SoCG 2023:
+edge-checking algorithm described in the following arXiv article:
 
 "Computing the Delaunay Graph in High Dimensions.
 XXX.
-Under review for publication in Symposium on Computational Geometry (SoCG '23)."
+arXiv, 2026."
 
 ## Dependencies
 
@@ -95,7 +94,8 @@ To cite this work, please use:
 @misc{delaunaygraph
     title={Computing the {D}elaunay Graph in High Dimensions},
     author={XXX},
-    note={Under review, will be updated in the future}
+    year={2026},
+    note={arXiv preprint}
     }
 ```
 
